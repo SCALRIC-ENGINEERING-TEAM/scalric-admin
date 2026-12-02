@@ -23,10 +23,13 @@ Thank you for helping build Scalric. This guide explains how to set up, how we w
 
 ```bash
 nvm use                       # Node 22, pinned in .nvmrc
-cp .env.example .env.local    # then fill in values
+npm ci                        # installs both apps (npm workspaces)
+cp .env.example .env.local    # one file at the repo root
+npm run dev:backend           # http://localhost:5000/admin-api/health
+npm run dev:frontend          # http://localhost:5173
 ```
 
-The admin frontend and backend scaffolds are added in a later change.
+Run `npm run validate` before every push. It runs lint, type check, format check, tests and the build for both apps.
 
 ## Branch workflow
 
@@ -62,7 +65,7 @@ Rules: use the imperative mood ("add", not "added"), keep the first line under 7
 
 Describe **what changed and why**, and how to test it. Your pull request is ready when:
 
-- [ ] The code builds and any tests pass
+- [ ] `npm run validate` passes (lint, typecheck, format, tests, build)
 - [ ] New behaviour is covered by tests where practical
 - [ ] No secrets, keys or real `.env` values are included
 - [ ] The README or docs are updated if behaviour or setup changed

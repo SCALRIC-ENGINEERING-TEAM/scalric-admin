@@ -5,13 +5,13 @@
 **The Scalric admin application.**
 Editors, review queue, jobs, leads, redirects, campaigns, users and roles, with multi-factor authentication and a full audit log.
 
-![React](https://img.shields.io/badge/React-planned-61DAFB?logo=react&logoColor=black)
+![React](https://img.shields.io/badge/React_19-Vite-61DAFB?logo=react&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522-5FA04E?logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![MFA](https://img.shields.io/badge/auth-MFA_required-2EA44F)
 ![RBAC](https://img.shields.io/badge/access-role--based-0A66C2)
 ![Audit log](https://img.shields.io/badge/audit-every_change-6F42C1)
-![Status](https://img.shields.io/badge/status-planned-orange)
+![Status](https://img.shields.io/badge/status-foundations-orange)
 ![License](https://img.shields.io/badge/license-proprietary-red)
 
 `admin` · `dashboard` · `rbac` · `mfa` · `audit-log` · `cms` · `seo` · `typescript`
@@ -30,7 +30,7 @@ Editors, review queue, jobs, leads, redirects, campaigns, users and roles, with 
 - [Security model](#security-model)
 - [Getting started](#getting-started)
 - [Environment variables](#environment-variables)
-- [Planned structure](#planned-structure)
+- [Project structure](#project-structure)
 - [Branches and releases](#branches-and-releases)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
@@ -43,14 +43,20 @@ Editors, review queue, jobs, leads, redirects, campaigns, users and roles, with 
 
 It is a separate application, on its own domain, made of two parts:
 
-| Part         | Role                                                                           |
-| ------------ | ------------------------------------------------------------------------------ |
-| `frontend/`  | The admin interface: editors, review queue, jobs, leads, redirects, users      |
-| `backend/`   | A thin admin-only layer: sessions, role checks, audit views. Calls `scalric-api` |
+| Part        | Role                                                                             |
+| ----------- | -------------------------------------------------------------------------------- |
+| `frontend/` | The admin interface: editors, review queue, jobs, leads, redirects, users        |
+| `backend/`  | A thin admin-only layer: sessions, role checks, audit views. Calls `scalric-api` |
 
 ## Status
 
-Planned. The repository structure, security model and roles are defined; the frontend and backend scaffolds come in a later change.
+| Area                                                                                   | State |
+| -------------------------------------------------------------------------------------- | ----- |
+| Monorepo setup: workspaces, strict TypeScript, ESLint, Prettier                        | Done  |
+| Frontend: Vite and React shell, feature areas registered, not indexable                | Done  |
+| Backend: NestJS skeleton, health check, security headers, validated environment, tests | Done  |
+| Login, MFA, sessions, role checks, audit views, API proxy                              | Next  |
+| Feature screens (editors, review queue, jobs, leads, redirects, campaigns, users)      | Next  |
 
 ## Architecture
 
@@ -67,27 +73,27 @@ Admin user ──▶ admin frontend ──▶ admin backend ──▶ scalric-ap
 
 ## What editors can do
 
-| Area        | Capabilities                                                                 |
-| ----------- | ---------------------------------------------------------------------------- |
-| Content     | Write posts and pages, fix SEO fields, review, approve, publish and schedule |
-| Jobs        | Create, edit, close and reopen jobs; see applications                        |
-| Leads       | View demo, trial and contact leads with source and campaign                  |
-| Redirects   | Create 301 and 410 redirects, bulk import, see hit counts                    |
-| Campaigns   | Create ad campaigns and their landing pages from a template                  |
-| Users       | Manage users, roles and service-account keys                                 |
-| Audit       | See who did what, from where and when                                        |
+| Area      | Capabilities                                                                 |
+| --------- | ---------------------------------------------------------------------------- |
+| Content   | Write posts and pages, fix SEO fields, review, approve, publish and schedule |
+| Jobs      | Create, edit, close and reopen jobs; see applications                        |
+| Leads     | View demo, trial and contact leads with source and campaign                  |
+| Redirects | Create 301 and 410 redirects, bulk import, see hit counts                    |
+| Campaigns | Create ad campaigns and their landing pages from a template                  |
+| Users     | Manage users, roles and service-account keys                                 |
+| Audit     | See who did what, from where and when                                        |
 
 ## Roles and permissions
 
-| Role      | Can do                                                         |
-| --------- | -------------------------------------------------------------- |
-| Author    | Create and edit own drafts, submit for review                  |
-| Editor    | Edit any post or page, fix SEO fields, approve                 |
-| Publisher | Publish, schedule, unpublish                                   |
-| HR        | Create, edit and close jobs; view applications                 |
-| Marketing | Create ad landing pages and campaigns                          |
-| SEO       | Manage the keyword map, redirects and schema                   |
-| Admin     | Everything, plus users and keys                                |
+| Role      | Can do                                         |
+| --------- | ---------------------------------------------- |
+| Author    | Create and edit own drafts, submit for review  |
+| Editor    | Edit any post or page, fix SEO fields, approve |
+| Publisher | Publish, schedule, unpublish                   |
+| HR        | Create, edit and close jobs; view applications |
+| Marketing | Create ad landing pages and campaigns          |
+| SEO       | Manage the keyword map, redirects and schema   |
+| Admin     | Everything, plus users and keys                |
 
 Roles are checked **on the server** for every action. Hiding a button is never the only protection.
 
@@ -105,40 +111,74 @@ See [SECURITY.md](SECURITY.md) for how to report a problem.
 
 ## Getting started
 
+### Prerequisites
+
+- **Node.js 22** or newer (pinned in `.nvmrc`)
+- **Git**
+
+### Install and run
+
 ```bash
 nvm use                       # Node 22, pinned in .nvmrc
-cp .env.example .env.local    # then fill in values (never commit it)
+npm ci                        # installs both apps (npm workspaces)
+cp .env.example .env.local    # one file at the repo root, shared by both apps
+npm run dev:backend           # http://localhost:5000/admin-api/health
+npm run dev:frontend          # http://localhost:5173
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env.local`.
+On Windows PowerShell, use `Copy-Item .env.example .env.local`. Run the two dev commands in separate terminals. The first backend compile can take about a minute.
 
-Install and run commands are added with the frontend and backend scaffolds.
+### Scripts (run from the repository root)
+
+| Command                | Description                                                           |
+| ---------------------- | --------------------------------------------------------------------- |
+| `npm run dev:frontend` | Start the admin interface with hot reload                             |
+| `npm run dev:backend`  | Compile and run the admin backend with automatic restart              |
+| `npm run build`        | Build both apps                                                       |
+| `npm test`             | Run the backend tests                                                 |
+| `npm run lint`         | ESLint across both apps. Must report zero problems                    |
+| `npm run typecheck`    | TypeScript check for both apps                                        |
+| `npm run format:check` | Check formatting (`npm run format` fixes it)                          |
+| `npm run validate`     | Lint, typecheck, format check, tests and build. Run before every push |
 
 ## Environment variables
 
 Documented in [`.env.example`](.env.example). Only that file is committed.
 
-| Variable                          | Part     | Purpose                                         |
-| --------------------------------- | -------- | ----------------------------------------------- |
-| `ADMIN_PORT`                      | Backend  | Port for the admin backend                      |
-| `SCALRIC_API_URL`                 | Backend  | Base URL of `scalric-api`                       |
-| `SCALRIC_API_ADMIN_CLIENT_ID`     | Backend  | Service-account client id for calling the API   |
-| `SCALRIC_API_ADMIN_CLIENT_SECRET` | Backend  | **Secret.** Service-account client secret       |
-| `SESSION_SECRET`                  | Backend  | **Secret.** Signs session cookies               |
-| `MFA_ISSUER`                      | Backend  | Name shown in authenticator apps                |
-| `ADMIN_IP_ALLOWLIST`              | Backend  | Comma-separated allowed IPs or ranges           |
-| `ADMIN_BACKEND_URL`               | Frontend | Where the frontend reaches the admin backend    |
-| `SENTRY_DSN`                      | Both     | Error monitoring                                |
+| Variable                          | Part     | Purpose                                       |
+| --------------------------------- | -------- | --------------------------------------------- |
+| `ADMIN_PORT`                      | Backend  | Port for the admin backend                    |
+| `SCALRIC_API_URL`                 | Backend  | Base URL of `scalric-api`                     |
+| `SCALRIC_API_ADMIN_CLIENT_ID`     | Backend  | Service-account client id for calling the API |
+| `SCALRIC_API_ADMIN_CLIENT_SECRET` | Backend  | **Secret.** Service-account client secret     |
+| `SESSION_SECRET`                  | Backend  | **Secret.** Signs session cookies             |
+| `MFA_ISSUER`                      | Backend  | Name shown in authenticator apps              |
+| `ADMIN_IP_ALLOWLIST`              | Backend  | Comma-separated allowed IPs or ranges         |
+| `VITE_ADMIN_BACKEND_URL`          | Frontend | Where the frontend reaches the admin backend  |
+| `SENTRY_DSN`                      | Both     | Error monitoring                              |
 
-## Planned structure
+## Project structure
 
 ```text
 scalric-admin/
-├── frontend/              admin interface (planned)
-│   └── src/               editors, review queue, jobs, leads, redirects, users, campaigns
-├── backend/               admin-only layer (planned)
-│   └── src/               sessions, role checks, audit views, API proxy
-└── docs/                  branching guide
+├── frontend/                      Vite + React 19 admin interface
+│   ├── index.html                 noindex: the admin is never indexed
+│   └── src/
+│       ├── main.tsx  App.tsx      entry and application shell
+│       ├── config/                frontend settings (only VITE_ variables)
+│       ├── styles/                global styles and design tokens
+│       └── features/              one folder per area, plus a registry of roles:
+│                                  editors, review-queue, jobs, leads, redirects, campaigns, users
+├── backend/                       NestJS admin-only layer
+│   ├── src/
+│   │   ├── main.ts                boot: security headers, /admin-api prefix, validation
+│   │   ├── config/                environment validation (strict in production)
+│   │   ├── health/                liveness check
+│   │   └── modules/               sessions, role-checks, audit-views, api-proxy (empty, registered)
+│   └── test/                      unit tests
+├── docs/                          branching guide
+├── eslint.config.mjs  tsconfig.base.json  .prettierrc
+└── package.json                   npm workspaces: frontend, backend
 ```
 
 ## Branches and releases
@@ -155,11 +195,11 @@ Work flows `kaif-dev → development → staging → main`. See [docs/BRANCHING.
 
 ## Documentation
 
-| Document                               | What it covers                  |
-| -------------------------------------- | ------------------------------- |
-| [docs/BRANCHING.md](docs/BRANCHING.md) | Branch model and promotion      |
-| [CONTRIBUTING.md](CONTRIBUTING.md)     | How to work on this repository  |
-| [SECURITY.md](SECURITY.md)             | How to report a vulnerability   |
+| Document                               | What it covers                 |
+| -------------------------------------- | ------------------------------ |
+| [docs/BRANCHING.md](docs/BRANCHING.md) | Branch model and promotion     |
+| [CONTRIBUTING.md](CONTRIBUTING.md)     | How to work on this repository |
+| [SECURITY.md](SECURITY.md)             | How to report a vulnerability  |
 
 ## Contributing
 
