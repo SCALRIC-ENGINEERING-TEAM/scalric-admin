@@ -10,10 +10,10 @@ node_modules/
 .pnpm-store/
 
 # ─── Build output and generated files ─────────────────────────
-/dist/
-/build/
-/out/
-/.next/
+dist/
+build/
+out/
+.next/
 *.tsbuildinfo
 
 # ─── Environment and secrets (only .env.example is committed) ─
@@ -34,7 +34,7 @@ secrets/
 *.sqlite3
 
 # ─── Testing and quality reports ──────────────────────────────
-/coverage/
+coverage/
 /.nyc_output/
 /test-results/
 /playwright-report/
