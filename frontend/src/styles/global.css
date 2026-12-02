@@ -1,0 +1,28 @@
+:root {
+  --color-brand: #1155d9;
+  --color-ink: #14213d;
+  --color-muted: #5b6b82;
+  --color-line: #d9e1ec;
+  --color-surface: #f4f7fb;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--color-ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
