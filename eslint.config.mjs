@@ -14,7 +14,7 @@ export default [
     },
   },
   {
-    files: ['backend/**/*.ts', '*.mjs', '*.config.ts'],
+    files: ['backend/**/*.{ts,mjs}', '*.mjs', '*.config.ts'],
     languageOptions: { globals: globals.node },
   },
   {
