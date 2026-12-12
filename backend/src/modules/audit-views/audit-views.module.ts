@@ -1,5 +1,7 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { AuditService } from './audit.service.js';
 
-/** Read-only views of the audit log from scalric-api. Scaffold only: add controllers, services and DTOs here. */
-@Module({})
+/** The audit log of admin actions. */
+@Global()
+@Module({ providers: [AuditService], exports: [AuditService] })
 export class AuditViewsModule {}
