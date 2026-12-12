@@ -7,6 +7,9 @@ const productionBase = {
   SCALRIC_API_ADMIN_CLIENT_ID: 'client-id',
   SCALRIC_API_ADMIN_CLIENT_SECRET: 'client-secret',
   SESSION_SECRET: 'x'.repeat(32),
+  ADMIN_EMAIL: 'admin@example.com',
+  ADMIN_PASSWORD_HASH: 'scrypt$16384$c2FsdA$aGFzaA',
+  ADMIN_TOTP_SECRET: 'JBSWY3DPEHPK3PXP',
 };
 
 describe('loadEnv', () => {

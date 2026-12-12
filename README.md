@@ -50,13 +50,17 @@ It is a separate application, on its own domain, made of two parts:
 
 ## Status
 
-| Area                                                                                   | State |
-| -------------------------------------------------------------------------------------- | ----- |
-| Monorepo setup: workspaces, strict TypeScript, ESLint, Prettier                        | Done  |
-| Frontend: Vite and React shell, feature areas registered, not indexable                | Done  |
-| Backend: NestJS skeleton, health check, security headers, validated environment, tests | Done  |
-| Login, MFA, sessions, role checks, audit views, API proxy                              | Next  |
-| Feature screens (editors, review queue, jobs, leads, redirects, campaigns, users)      | Next  |
+| Area                                                                                       | State |
+| ------------------------------------------------------------------------------------------ | ----- |
+| Monorepo setup: workspaces, strict TypeScript, ESLint, Prettier                            | Done  |
+| Frontend: Vite and React shell, feature areas registered, not indexable                    | Done  |
+| Backend: NestJS skeleton, health check, security headers, validated environment, tests     | Done  |
+| Login with authenticator code, signed sessions, request checks, in-memory audit log        | Done  |
+| Inbox: contact messages, demo bookings, leads, event registrations, dashboard              | Done  |
+| Roles and permissions checked on the server; users, temporary passwords, forced change     | Done  |
+| Posts with review and approval, events, partners, redirects, campaigns, jobs, applications | Done  |
+| Audit log saved through the API; session idle timeout; IP ranges; request limits           | Done  |
+| Scalric One service account for drafts, file uploads, media library                        | Next  |
 
 ## Architecture
 

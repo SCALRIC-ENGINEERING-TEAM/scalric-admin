@@ -15,6 +15,16 @@ const schema = z
     SCALRIC_API_ADMIN_CLIENT_ID: z.string().optional(),
     SCALRIC_API_ADMIN_CLIENT_SECRET: z.string().optional(),
 
+    // The administrator. Generate the hash with `npm run hash-password -w backend`.
+    ADMIN_EMAIL: z.string().trim().toLowerCase().email().optional(),
+    ADMIN_PASSWORD_HASH: z.string().optional(),
+    ADMIN_TOTP_SECRET: z
+      .string()
+      .regex(/^[A-Z2-7]{16,}$/, 'must be a base32 secret')
+      .optional(),
+    // Where the admin interface is served from. The only origin allowed to call this backend.
+    ADMIN_WEB_ORIGIN: z.string().url().default('http://localhost:5173'),
+
     // Sessions, MFA and network access
     SESSION_SECRET: z.string().optional(),
     MFA_ISSUER: z.string().default('Scalric Admin'),
@@ -29,6 +39,9 @@ const schema = z
       'SCALRIC_API_ADMIN_CLIENT_ID',
       'SCALRIC_API_ADMIN_CLIENT_SECRET',
       'SESSION_SECRET',
+      'ADMIN_EMAIL',
+      'ADMIN_PASSWORD_HASH',
+      'ADMIN_TOTP_SECRET',
     ] as const;
     for (const key of required) {
       if (!env[key]) {
