@@ -9,7 +9,8 @@
     "start": "node --env-file-if-exists=../.env.local dist/main.js",
     "start:dev": "nest start --watch --exec \"node --env-file-if-exists=../.env.local\"",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
